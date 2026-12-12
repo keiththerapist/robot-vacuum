@@ -1,0 +1,9 @@
+name = "robot-vacuum"
+compatibility_date = "2026-12-03"
+
+[pages]
+build_output = ""
+# Источник — корень проекта (index.html, style.css, app.js)
+
+[[rules]]
+# Опционально: перенаправления, если понадобятся

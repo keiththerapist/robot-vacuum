@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Робот-пылесос — пульт управления</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🤖</span>
+      <div>
+        <h1>Робот-пылесос</h1>
+        <p>Пульт управления · Mamibot EXVAC680S (Libos)</p>
+      </div>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="dot"></span>
+      <span id="statusText">Отключено</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <section class="block">
+        <h2>Подключение <span class="muted">к мосту</span></h2>
+        <label class="field">Адрес моста
+          <input id="bridgeUrl" type="text" value="http://localhost:8765" spellcheck="false">
+        </label>
+        <div class="btn-row">
+          <button id="btnConnect" class="btn btn-primary">Подключить</button>
+          <button id="btnLocate" class="btn btn-ghost" title="Подать звуковой сигнал">🔔</button>
+        </div>
+        <p class="conn-state" id="connState">Не подключено</p>
+      </section>
+
+      <section class="block">
+        <h2>Управление питанием</h2>
+        <div class="btn-row">
+          <button id="btnPower" class="btn btn-primary">▶ Включить уборку</button>
+          <button id="btnStop" class="btn btn-ghost">■ Стоп</button>
+        </div>
+        <button id="btnDock" class="btn btn-wide">⚡ На зарядную базу</button>
+      </section>
+
+      <section class="block">
+        <h2>Ручное управление</h2>
+        <div class="d-pad">
+          <button class="dp-btn dp-up" data-dir="up">↑</button>
+          <button class="dp-btn dp-left" data-dir="left">←</button>
+          <button class="dp-btn dp-stop" data-dir="stop">■</button>
+          <button class="dp-btn dp-right" data-dir="right">→</button>
+          <button class="dp-btn dp-down" data-dir="down">↓</button>
+        </div>
+        <p class="hint">Клавиатура: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки · <kbd>Space</kbd> — стоп</p>
+      </section>
+
+      <section class="block">
+        <h2>Режимы уборки</h2>
+        <div class="mode-grid">
+          <button class="mode-btn active" data-mode="auto">🗺️<span>Авто</span></button>
+          <button class="mode-btn" data-mode="spot">🎯<span>Точка</span></button>
+          <button class="mode-btn" data-mode="perimeter">🧱<span>Периметр</span></button>
+        </div>
+      </section>
+
+      <section class="block" id="rawBlock">
+        <h2>Команды прошивки</h2>
+        <div class="raw-row">
+          <input id="rawCmd" type="number" min="1" max="255" value="14" title="Код команды">
+          <input id="rawValue" type="number" min="0" max="255" value="1" title="Значение">
+          <button id="btnRaw" class="btn btn-ghost">Отправить</button>
+        </div>
+        <div class="raw-chips" id="rawChips"></div>
+        <p class="hint" id="rawHint">Известные: <b>1</b> — старт (2), <b>2</b> — стоп (1) / база (2), <b>14</b> — поиск.</p>
+      </section>
+
+      <section class="block log-block">
+        <h2>Журнал</h2>
+        <ul id="logList" class="log-list"></ul>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="live-card">
+        <div class="live-head">
+          <span class="live-dot"></span>
+          <span id="liveDevice">Робот не подключён</span>
+          <span class="live-badge" id="liveAdapter">—</span>
+          <span class="live-updated" id="liveUpdated">—</span>
+          <button id="btnRefresh" class="live-refresh" title="Запросить данные с робота">⟳</button>
+        </div>
+        <div class="live-main">
+          <div>
+            <span class="live-label">Состояние</span>
+            <strong id="liveState">—</strong>
+          </div>
+          <div>
+            <span class="live-label">Заряд</span>
+            <strong id="liveBattery">—</strong>
+          </div>
+          <div>
+            <span class="live-label">Убрано за цикл</span>
+            <strong id="liveArea">—</strong>
+          </div>
+        </div>
+        <div class="bar live-bar"><div class="bar-fill battery" id="liveBatteryBar"></div></div>
+        <div class="live-map-wrap">
+          <div class="live-map-head"><span>🗺️ Карта робота</span><span class="muted" id="liveMapInfo">—</span></div>
+          <canvas id="liveMap"></canvas>
+          <div class="map-legend"><span><i class="map-wall"></i>стена</span><span><i class="map-floor"></i>пол</span><span><i class="map-robot"></i>робот</span><span><i class="map-path"></i>маршрут</span></div>
+        </div>
+        <div class="live-extra" id="liveExtra">Подключитесь к мосту, чтобы управлять роботом.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
